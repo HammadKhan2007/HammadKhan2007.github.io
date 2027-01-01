@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Hammad — AI Engineer &amp; Data Scientist</title>
+  <meta name="description" content="Portfolio of Muhammad Hammad (HammadKhan2007) — AI Engineer & Data Scientist specializing in LLMs, RAG systems, Deep Learning, Computer Vision, and MLOps." />
+  <meta property="og:title" content="Muhammad Hammad — AI Engineer & Data Scientist" />
+  <meta property="og:description" content="Interactive WebGL portfolio featuring live neural network visualizations, gradient descent lab, AI terminal, and production ML systems." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#05060b" />
+
+  <!-- Inline SVG Cyber-Neural Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300f0ff'/%3E%3Cstop offset='100%25' stop-color='%237b61ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%2305060b' stroke='url(%23g)' stroke-width='3'/%3E%3Cpath d='M12 46V18l9 14 9-14v28M38 18v28M38 32h14M52 18v28' stroke='url(%23g)' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body class="is-loading">
+
+  <!-- ===================== PRELOADER / NEURAL BOOT ===================== -->
+  <div id="preloader" aria-hidden="true">
+    <div class="preloader-panel preloader-top"></div>
+    <div class="preloader-panel preloader-bottom"></div>
+    <div class="preloader-core">
+      <div class="preloader-emblem">
+        <svg viewBox="0 0 120 120" class="preloader-svg">
+          <defs>
+            <linearGradient id="bootGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00f0ff" />
+              <stop offset="50%" stop-color="#7b61ff" />
+              <stop offset="100%" stop-color="#00ff9d" />
+            </linearGradient>
+          </defs>
+          <polygon class="boot-hex" points="60,8 106,34 106,86 60,112 14,86 14,34" fill="none" stroke="url(#bootGrad)" stroke-width="2" />
+          <circle class="boot-ring" cx="60" cy="60" r="36" fill="none" stroke="rgba(0,240,255,0.35)" stroke-width="1" stroke-dasharray="6 6" />
+          <text x="60" y="67" text-anchor="middle" fill="#f4f7ff" font-family="Syne, sans-serif" font-size="26" font-weight="800" letter-spacing="1.5">MH</text>
+        </svg>
+      </div>
+      <div class="preloader-meta">
+        <span class="preloader-status" id="preloader-status">INITIALIZING NEURAL CORE</span>
+        <span class="preloader-pct" id="preloader-pct">00%</span>
+      </div>
+      <div class="preloader-bar-track">
+        <div class="preloader-bar-fill" id="preloader-bar"></div>
+      </div>
+      <div class="preloader-logs" id="preloader-logs">&gt; loading synaptic weights...</div>
+    </div>
+  </div>
+
+  <!-- ===================== GLOBAL CANVAS & ATMOSPHERE ===================== -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow glow-cyan" aria-hidden="true"></div>
+  <div class="ambient-glow glow-violet" aria-hidden="true"></div>
+  <div class="ambient-glow glow-emerald" aria-hidden="true"></div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <!-- ===================== CUSTOM MAGNETIC CURSOR ===================== -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true">
+    <span class="cursor-label" id="cursor-label"></span>
+  </div>
+
+  <!-- ===================== SCROLL PROGRESS & SECTION RAIL ===================== -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <aside class="hud-rail" aria-label="Section navigation">
+    <div class="hud-rail-line"></div>
+    <a href="#hero" class="hud-dot active" data-section="hero" data-label="01 HERO"></a>
+    <a href="#about" class="hud-dot" data-section="about" data-label="02 ABOUT"></a>
+    <a href="#lab" class="hud-dot" data-section="lab" data-label="03 AI LAB"></a>
+    <a href="#projects" class="hud-dot" data-section="projects" data-label="04 WORK"></a>
+    <a href="#skills" class="hud-dot" data-section="skills" data-label="05 STACK"></a>
+    <a href="#journey" class="hud-dot" data-section="journey" data-label="06 JOURNEY"></a>
+    <a href="#contact" class="hud-dot" data-section="contact" data-label="07 CONTACT"></a>
+  </aside>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="navbar" id="navbar">
+    <a href="#hero" class="nav-brand magnetic" data-cursor="HOME">
+      <span class="brand-badge">MH</span>
+      <span class="brand-text">
+        <span class="brand-name">Hammad<span class="accent">.ai</span></span>
+        <span class="brand-sub">NEURAL PORTFOLIO</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#about" class="nav-link"><span>01</span> About</a>
+      <a href="#lab" class="nav-link"><span>02</span> AI Lab</a>
+      <a href="#projects" class="nav-link"><span>03</span> Projects</a>
+      <a href="#skills" class="nav-link"><span>04</span> Stack</a>
+      <a href="#journey" class="nav-link"><span>05</span> Journey</a>
+      <a href="#contact" class="nav-link"><span>06</span> Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="sfx-toggle magnetic" id="sfx-toggle" type="button" aria-label="Toggle UI sound effects" title="Toggle UI SFX" data-cursor="SFX">
+        <span class="eq-bars" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </span>
+        <span class="sfx-label">SFX</span>
+      </button>
+
+      <a href="#contact" class="nav-cta magnetic" data-cursor="HIRE">
+        <span>Let's Talk</span>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================== MOBILE FULLSCREEN MENU ===================== -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu-inner">
+      <p class="mono-eyebrow">// NAVIGATION INDEX</p>
+      <a href="#hero" class="mobile-link"><span>00</span> Home</a>
+      <a href="#about" class="mobile-link"><span>01</span> About</a>
+      <a href="#lab" class="mobile-link"><span>02</span> AI Lab</a>
+      <a href="#projects" class="mobile-link"><span>03</span> Projects</a>
+      <a href="#skills" class="mobile-link"><span>04</span> Stack</a>
+      <a href="#journey" class="mobile-link"><span>05</span> Journey</a>
+      <a href="#contact" class="mobile-link"><span>06</span> Contact</a>
+      <div class="mobile-menu-footer">
+        <span class="status-dot"></span>
+        <span id="mobile-availability">Open to AI/ML Roles &amp; Collaborations</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main id="smooth-content">
+
+    <!-- 1. HERO SECTION -->
+    <section class="hero" id="hero">
+      <div class="hero-container">
+        <div class="hero-left">
+          <div class="hero-status reveal-hero">
+            <span class="pulse-dot"></span>
+            <span class="mono" id="hero-availability">AVAILABLE FOR AI / ML COLLABORATIONS</span>
+          </div>
+
+          <h1 class="hero-title" id="hero-title">
+            <span class="title-line"><span class="title-inner glitch-hover" data-text="MUHAMMAD">MUHAMMAD</span></span>
+            <span class="title-line"><span class="title-inner text-gradient glitch-hover" data-text="HAMMAD">HAMMAD</span></span>
+          </h1>
+
+          <div class="hero-role-row reveal-hero">
+            <span class="role-prefix mono">&gt;_</span>
+            <span class="role-scramble mono" id="role-scramble">AI ENGINEER</span>
+            <span class="role-caret" aria-hidden="true"></span>
+          </div>
+
+          <p class="hero-tagline reveal-hero" id="hero-tagline">
+            Designing production-grade neural networks, autonomous LLM agents, and high-throughput data systems that turn raw complexity into measurable intelligence.
+          </p>
+
+          <div class="hero-actions reveal-hero">
+            <a href="#projects" class="btn btn-primary magnetic" data-cursor="EXPLORE">
+              <span class="btn-bg"></span>
+              <span class="btn-content">
+                Explore Work
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M8 7h9v9"/></svg>
+              </span>
+            </a>
+
+            <a href="#lab" class="btn btn-glass magnetic" data-cursor="PLAY">
+              <span class="btn-content">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                Launch AI Lab
+              </span>
+            </a>
+
+            <a href="assets/resume.pdf" id="hero-resume-btn" class="btn btn-ghost magnetic" target="_blank" rel="noopener" data-cursor="CV">
+              <span class="btn-content">
+                Resume
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+              </span>
+            </a>
+          </div>
+
+          <div class="hero-quick-meta reveal-hero mono">
+            <span><i class="meta-key">BASE:</i> <strong id="hero-location">Pakistan</strong></span>
+            <span class="meta-sep">/</span>
+            <span><i class="meta-key">GITHUB:</i> <a href="https://github.com/HammadKhan2007" target="_blank" rel="noopener">@HammadKhan2007</a></span>
+            <span class="meta-sep">/</span>
+            <span><i class="meta-key">MODE:</i> <strong class="emerald">ONLINE</strong></span>
+          </div>
+        </div>
+
+        <!-- Right-side Floating HUD Telemetry Cluster -->
+        <div class="hero-hud" aria-hidden="true">
+          <div class="hud-card hud-card-1 tilt-card" data-float="1">
+            <div class="hud-card-head mono">
+              <span class="live-chip"><i></i> LIVE TELEMETRY</span>
+              <span>CORE-01</span>
+            </div>
+            <canvas id="hero-wave-canvas" width="260" height="72"></canvas>
+            <div class="hud-stats-row mono">
+              <div><small>LATENCY</small><strong>12.4ms</strong></div>
+              <div><small>THROUGHPUT</small><strong>1.4k/s</strong></div>
+              <div><small>F1 SCORE</small><strong class="cyan">98.4%</strong></div>
+            </div>
+          </div>
+
+          <div class="hud-card hud-card-2 tilt-card" data-float="2">
+            <div class="hud-card-head mono">
+              <span>SYNAPTIC LOAD</span>
+              <span class="emerald" id="hud-gpu-pct">84%</span>
+            </div>
+            <div class="hud-mini-bars">
+              <span style="--h:42%"></span>
+              <span style="--h:76%"></span>
+              <span style="--h:58%"></span>
+              <span style="--h:92%"></span>
+              <span style="--h:68%"></span>
+              <span style="--h:88%"></span>
+              <span style="--h:74%"></span>
+              <span style="--h:96%"></span>
+              <span style="--h:63%"></span>
+              <span style="--h:82%"></span>
+            </div>
+            <div class="hud-card-foot mono">
+              <span>PyTorch • CUDA • ONNX</span>
+              <span>FP16</span>
+            </div>
+          </div>
+
+          <div class="hud-orbit-hint mono">
+            <span>MOVE CURSOR TO DISTORT FIELD</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Scroll to about section">
+        <span class="mono">SCROLL TO DECODE</span>
+        <span class="scroll-mouse"><i></i></span>
+      </a>
+    </section>
+
+    <!-- 2. VELOCITY-REACTIVE MARQUEE RIBBONS -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-row marquee-row-1">
+        <div class="marquee-track" id="marquee-top"></div>
+      </div>
+      <div class="marquee-row marquee-row-2">
+        <div class="marquee-track" id="marquee-bottom"></div>
+      </div>
+    </div>
+
+    <!-- 3. ABOUT & ARCHITECTURE PIPELINE -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div class="eyebrow-row">
+            <span class="mono-eyebrow">// 01 — IDENTITY &amp; SIGNAL</span>
+            <span class="eyebrow-line"></span>
+          </div>
+          <h2 class="section-title">Engineering <span class="text-gradient">Intelligence</span> From Raw Data to Production</h2>
+        </div>
+
+        <div class="about-grid">
+          <!-- Holographic Profile Card -->
+          <div class="holo-profile-wrap reveal-up">
+            <div class="holo-card tilt-card spotlight-card" id="holo-profile" data-cursor="IDENTITY">
+              <div class="holo-scanline"></div>
+              <div class="holo-corner tl"></div>
+              <div class="holo-corner tr"></div>
+              <div class="holo-corner bl"></div>
+              <div class="holo-corner br"></div>
+
+              <div class="holo-avatar-frame" id="holo-avatar-frame">
+                <canvas id="avatar-canvas" width="320" height="320"></canvas>
+                <div class="holo-badge mono">
+                  <span class="pulse-dot"></span> AI_ENG :: DS
+                </div>
+              </div>
+
+              <div class="holo-info">
+                <div class="holo-name-row">
+                  <h3 id="about-card-name">Muhammad Hammad</h3>
+                  <span class="verified-chip mono">VERIFIED</span>
+                </div>
+                <p class="mono holo-handle">@HammadKhan2007</p>
+                <div class="holo-tags">
+                  <span>LLMs &amp; RAG</span>
+                  <span>Deep Learning</span>
+                  <span>Data Science</span>
+                  <span>MLOps</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Narrative & Metrics -->
+          <div class="about-copy">
+            <div id="about-bio-container" class="reveal-up">
+              <p class="lead-text">I'm Muhammad Hammad — an AI Engineer &amp; Data Scientist obsessed with pushing the boundary between research papers and deployed, low-latency products.</p>
+              <p class="body-text">From fine-tuning transformer architectures and engineering hybrid RAG pipelines to crafting predictive analytics engines and real-time computer vision systems, I build end-to-end intelligence with mathematical rigor and clean software engineering.</p>
+            </div>
+
+            <div class="metrics-grid reveal-up" id="metrics-grid">
+              <!-- Hydrated by JS from config.js -->
+            </div>
+
+            <div class="about-pillars reveal-up">
+              <div class="pillar-card spotlight-card">
+                <div class="pillar-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                </div>
+                <h4>Applied Research</h4>
+                <p>Turning attention mechanisms, statistical models, and papers into reliable algorithms.</p>
+              </div>
+              <div class="pillar-card spotlight-card">
+                <div class="pillar-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 16l4-4 4 3 5-7"/></svg>
+                </div>
+                <h4>Data Mastery</h4>
+                <p>Leakage-free validation, SHAP explainability, and calibrated probabilistic predictions.</p>
+              </div>
+              <div class="pillar-card spotlight-card">
+                <div class="pillar-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/><circle cx="7" cy="7" r="1"/><circle cx="7" cy="17" r="1"/></svg>
+                </div>
+                <h4>Shipping Fast</h4>
+                <p>Quantized models, async FastAPI inference, Dockerized CI/CD, and drift alerts.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated AI System Pipeline -->
+        <div class="pipeline-wrap reveal-up">
+          <div class="pipeline-head">
+            <span class="mono-eyebrow">// SYSTEM ARCHITECTURE PIPELINE</span>
+            <span class="mono pipeline-hint">SIGNAL FLOW: ACTIVE</span>
+          </div>
+          <div class="pipeline-track" id="pipeline-track">
+            <div class="pipeline-laser"></div>
+            <!-- Hydrated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE AI PLAYGROUND / LIVE LAB -->
+    <section class="section lab-section" id="lab">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div class="eyebrow-row">
+            <span class="mono-eyebrow">// 02 — INTERACTIVE AI PLAYGROUND</span>
+            <span class="eyebrow-line"></span>
+          </div>
+          <h2 class="section-title">Don't Just Read — <span class="text-gradient">Run the Neural Lab</span></h2>
+          <p class="section-subtitle">Real-time interactive ML simulations executing directly in your browser. Trigger forward passes, race optimizers across a loss surface, or query the AI terminal.</p>
+        </div>
+
+        <div class="lab-shell spotlight-card reveal-up">
+          <div class="lab-tabs" role="tablist" aria-label="AI Lab experiments">
+            <button class="lab-tab active" role="tab" aria-selected="true" data-tab="nn" type="button">
+              <span class="tab-dot"></span> Neural Forward-Pass
+            </button>
+            <button class="lab-tab" role="tab" aria-selected="false" data-tab="gd" type="button">
+              <span class="tab-dot"></span> Gradient Descent Arena
+            </button>
+            <button class="lab-tab" role="tab" aria-selected="false" data-tab="cli" type="button">
+              <span class="tab-dot"></span> AI Terminal CLI
+            </button>
+            <div class="lab-window-dots mono" aria-hidden="true">
+              <span class="wd r"></span><span class="wd y"></span><span class="wd g"></span>
+              <span class="wd-label">mh-runtime v2.6</span>
+            </div>
+          </div>
+
+          <!-- PANEL 1: LIVE NEURAL NETWORK VISUALIZER -->
+          <div class="lab-panel active" id="panel-nn" role="tabpanel">
+            <div class="lab-grid">
+              <div class="lab-canvas-wrap">
+                <canvas id="nn-canvas" width="760" height="400"></canvas>
+                <div class="canvas-hud mono">
+                  <span>ARCH: <strong id="nn-arch-label">4-6-6-3</strong></span>
+                  <span>ACT: <strong id="nn-act-label">ReLU</strong></span>
+                  <span>PASSES: <strong id="nn-pass-count">0</strong></span>
+                </div>
+              </div>
+              <div class="lab-controls">
+                <div class="control-block">
+                  <label class="mono" for="nn-depth">Hidden Width <span id="nn-depth-val">6 neurons</span></label>
+                  <input type="range" id="nn-depth" min="3" max="8" value="6" />
+                </div>
+                <div class="control-block">
+                  <label class="mono" for="nn-speed">Signal Speed <span id="nn-speed-val">1.4x</span></label>
+                  <input type="range" id="nn-speed" min="0.5" max="3" step="0.1" value="1.4" />
+                </div>
+                <div class="control-block">
+                  <span class="mono control-title">Activation Function</span>
+                  <div class="chip-group" id="nn-activations">
+                    <button class="chip active" data-act="ReLU" type="button">ReLU</button>
+                    <button class="chip" data-act="Sigmoid" type="button">Sigmoid</button>
+                    <button class="chip" data-act="Tanh" type="button">Tanh</button>
+                    <button class="chip" data-act="GELU" type="button">GELU</button>
+                  </div>
+                </div>
+                <div class="control-actions">
+                  <button class="btn btn-primary btn-sm magnetic" id="nn-pulse-btn" type="button">
+                    <span class="btn-bg"></span>
+                    <span class="btn-content">⚡ Fire Pulse</span>
+                  </button>
+                  <button class="btn btn-glass btn-sm" id="nn-randomize-btn" type="button">
+                    <span class="btn-content">Shuffle Weights</span>
+                  </button>
+                </div>
+                <div class="lab-mini-metric">
+                  <span class="mono">PREDICTED CLASS CONFIDENCE</span>
+                  <div class="prob-bars" id="nn-probs">
+                    <div><span>LLM</span><i><b></b></i><em>0%</em></div>
+                    <div><span>CV</span><i><b></b></i><em>0%</em></div>
+                    <div><span>TAB</span><i><b></b></i><em>0%</em></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 2: GRADIENT DESCENT ARENA -->
+          <div class="lab-panel" id="panel-gd" role="tabpanel">
+            <div class="lab-grid">
+              <div class="lab-canvas-wrap">
+                <canvas id="gd-canvas" width="760" height="400"></canvas>
+                <div class="canvas-hud mono">
+                  <span>EPOCH: <strong id="gd-epoch">0</strong></span>
+                  <span>LOSS: <strong id="gd-loss">0.000</strong></span>
+                  <span>OPT: <strong id="gd-opt-label">Adam</strong></span>
+                </div>
+                <div class="canvas-tip mono">Click anywhere on the contour map to drop a new parameter θ₀</div>
+              </div>
+              <div class="lab-controls">
+                <div class="control-block">
+                  <span class="mono control-title">Optimizer Algorithm</span>
+                  <div class="chip-group" id="gd-optimizers">
+                    <button class="chip" data-opt="SGD" type="button">SGD</button>
+                    <button class="chip" data-opt="Momentum" type="button">Momentum</button>
+                    <button class="chip active" data-opt="Adam" type="button">Adam</button>
+                  </div>
+                </div>
+                <div class="control-block">
+                  <label class="mono" for="gd-lr">Learning Rate (α) <span id="gd-lr-val">0.08</span></label>
+                  <input type="range" id="gd-lr" min="0.01" max="0.22" step="0.01" value="0.08" />
+                </div>
+                <div class="control-actions">
+                  <button class="btn btn-primary btn-sm magnetic" id="gd-reset-btn" type="button">
+                    <span class="btn-bg"></span>
+                    <span class="btn-content">Random Start</span>
+                  </button>
+                  <button class="btn btn-glass btn-sm" id="gd-race-btn" type="button">
+                    <span class="btn-content">Compare All 3</span>
+                  </button>
+                </div>
+                <div class="lab-legend mono">
+                  <div><i style="background:#ff5f7e"></i> SGD (vanilla)</div>
+                  <div><i style="background:#7b61ff"></i> Momentum</div>
+                  <div><i style="background:#00f0ff"></i> Adam (adaptive)</div>
+                  <div><i style="background:#00ff9d"></i> Global Minimum ★</div>
+                </div>
+                <p class="lab-note">Watch how Adam adapts per-axis step sizes to navigate narrow ravines faster than vanilla SGD.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 3: INTERACTIVE AI TERMINAL -->
+          <div class="lab-panel" id="panel-cli" role="tabpanel">
+            <div class="terminal-wrap">
+              <div class="terminal-output mono" id="terminal-output"></div>
+              <form class="terminal-input-row mono" id="terminal-form" autocomplete="off">
+                <span class="term-prompt">hammad@ai-lab:~$</span>
+                <input type="text" id="terminal-input" placeholder="Type 'help', 'skills', 'projects', 'matrix'..." spellcheck="false" />
+                <button type="submit" class="term-send">RUN</button>
+              </form>
+              <div class="term-chips mono" id="term-chips">
+                <button type="button" data-cmd="help">help</button>
+                <button type="button" data-cmd="whoami">whoami</button>
+                <button type="button" data-cmd="neofetch">neofetch</button>
+                <button type="button" data-cmd="skills">skills</button>
+                <button type="button" data-cmd="projects">projects</button>
+                <button type="button" data-cmd="github">github</button>
+                <button type="button" data-cmd="matrix">matrix</button>
+                <button type="button" data-cmd="clear">clear</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FEATURED PROJECTS -->
+    <section class="section projects-section" id="projects">
+      <div class="container">
+        <div class="section-header-split reveal-up">
+          <div>
+            <div class="eyebrow-row">
+              <span class="mono-eyebrow">// 03 — SELECTED INTELLIGENCE</span>
+              <span class="eyebrow-line"></span>
+            </div>
+            <h2 class="section-title">Featured <span class="text-gradient">AI Systems</span></h2>
+          </div>
+
+          <!-- Category Filter Bar -->
+          <div class="filter-bar" id="project-filters" role="tablist" aria-label="Filter projects">
+            <span class="filter-pill" id="filter-pill" aria-hidden="true"></span>
+            <button class="filter-btn active" data-filter="All" type="button">All</button>
+            <button class="filter-btn" data-filter="LLMs & GenAI" type="button">LLMs &amp; GenAI</button>
+            <button class="filter-btn" data-filter="Computer Vision" type="button">Vision</button>
+            <button class="filter-btn" data-filter="Data Science" type="button">Data Science</button>
+            <button class="filter-btn" data-filter="MLOps" type="button">MLOps</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Hydrated by JS with procedural canvas headers + 3D tilt -->
+        </div>
+
+        <!-- Live GitHub Repositories Sync Strip -->
+        <div class="github-sync-card spotlight-card reveal-up" id="github-sync-card">
+          <div class="gh-sync-head">
+            <div class="gh-title-wrap">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 007.86 10.92c.58.1.79-.25.79-.56v-2.01c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.8.56A11.5 11.5 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              <div>
+                <h3 class="mono">github.com/HammadKhan2007</h3>
+                <p id="gh-sync-status">Checking live public repositories...</p>
+              </div>
+            </div>
+            <a href="https://github.com/HammadKhan2007" target="_blank" rel="noopener" class="btn btn-glass btn-sm magnetic" data-cursor="GITHUB">
+              <span class="btn-content">Open Profile ↗</span>
+            </a>
+          </div>
+          <div class="gh-repos-row" id="gh-repos-row"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TECH STACK & ORBITAL CONSTELLATION -->
+    <section class="section skills-section" id="skills">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div class="eyebrow-row">
+            <span class="mono-eyebrow">// 04 — TECHNICAL ARSENAL</span>
+            <span class="eyebrow-line"></span>
+          </div>
+          <h2 class="section-title">Stack &amp; <span class="text-gradient">Neural Constellation</span></h2>
+        </div>
+
+        <div class="skills-layout">
+          <!-- Interactive Orbital Tech Graph -->
+          <div class="constellation-card spotlight-card reveal-up">
+            <div class="constellation-head mono">
+              <span class="live-chip"><i></i> INTERACTIVE GRAPH</span>
+              <span id="constellation-hover">HOVER A NODE</span>
+            </div>
+            <canvas id="constellation-canvas" width="520" height="460"></canvas>
+            <div class="constellation-foot mono">DRAG OR HOVER NODES TO INSPECT SYNAPSES</div>
+          </div>
+
+          <!-- Tabbed Skill Rings -->
+          <div class="skills-panel reveal-up">
+            <div class="skill-tabs" id="skill-tabs" role="tablist">
+              <!-- Hydrated by JS -->
+            </div>
+            <div class="skills-grid" id="skills-grid">
+              <!-- Hydrated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. EXPERIENCE / JOURNEY TIMELINE -->
+    <section class="section journey-section" id="journey">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div class="eyebrow-row">
+            <span class="mono-eyebrow">// 05 — EVOLUTION LOG</span>
+            <span class="eyebrow-line"></span>
+          </div>
+          <h2 class="section-title">Training <span class="text-gradient">Trajectory</span></h2>
+        </div>
+
+        <div class="timeline" id="timeline">
+          <div class="timeline-track" aria-hidden="true">
+            <div class="timeline-beam" id="timeline-beam"></div>
+          </div>
+          <!-- Hydrated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CONTACT COMMAND CENTER -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-card spotlight-card reveal-up">
+          <div class="contact-left">
+            <span class="mono-eyebrow">// 06 — OPEN A CHANNEL</span>
+            <h2 class="contact-title">Let's Build <span class="text-gradient">Intelligence</span> Together</h2>
+            <p class="body-text">Whether you need an AI Engineer for production LLM systems, a Data Scientist to unlock signal from massive datasets, or a bold technical collaborator — my inbox is open.</p>
+
+            <div class="email-copy-box">
+              <div class="email-meta">
+                <span class="mono">DIRECT FREQUENCY</span>
+                <strong id="contact-email">muhammadhammad@example.com</strong>
+              </div>
+              <button class="btn btn-primary btn-sm magnetic" id="copy-email-btn" type="button" data-cursor="COPY">
+                <span class="btn-bg"></span>
+                <span class="btn-content">Copy Email</span>
+              </button>
+            </div>
+
+            <div class="social-dock" id="social-dock">
+              <!-- Hydrated by JS -->
+            </div>
+
+            <div class="contact-clock mono">
+              <span class="pulse-dot"></span>
+              <span>LOCAL TIME: <strong id="local-clock">--:--:-- PKT</strong></span>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <input type="text" id="cf-name" name="name" required placeholder=" " />
+                <label for="cf-name">Your Name</label>
+                <span class="field-line"></span>
+              </div>
+              <div class="field">
+                <input type="email" id="cf-email" name="email" required placeholder=" " />
+                <label for="cf-email">Email Address</label>
+                <span class="field-line"></span>
+              </div>
+            </div>
+            <div class="field">
+              <input type="text" id="cf-subject" name="subject" required placeholder=" " />
+              <label for="cf-subject">Project / Role / Topic</label>
+              <span class="field-line"></span>
+            </div>
+            <div class="field">
+              <textarea id="cf-message" name="message" rows="4" required placeholder=" "></textarea>
+              <label for="cf-message">Transmit your message...</label>
+              <span class="field-line"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block magnetic" id="cf-submit" data-cursor="SEND">
+              <span class="btn-bg"></span>
+              <span class="btn-content">
+                <span id="cf-btn-text">Transmit Signal</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+              </span>
+            </button>
+            <p class="form-status mono" id="form-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="brand-badge">MH</span>
+          <div>
+            <strong>Muhammad Hammad</strong>
+            <p class="mono">AI Engineer &amp; Data Scientist</p>
+          </div>
+        </div>
+        <div class="footer-links mono">
+          <a href="#hero">Home</a>
+          <a href="#about">About</a>
+          <a href="#lab">AI Lab</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Stack</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <button class="back-top magnetic" id="back-top" type="button" aria-label="Back to top" data-cursor="TOP">
+          <svg class="back-top-ring" viewBox="0 0 56 56">
+            <circle cx="28" cy="28" r="25" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
+            <circle id="back-top-progress" cx="28" cy="28" r="25" fill="none" stroke="url(#topGrad)" stroke-width="2.5" stroke-dasharray="157" stroke-dashoffset="157" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="topGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#00f0ff"/>
+                <stop offset="100%" stop-color="#7b61ff"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="back-top-arrow">↑</span>
+        </button>
+      </div>
+
+      <div class="footer-watermark" aria-hidden="true">MUHAMMAD HAMMAD</div>
+
+      <div class="footer-bottom mono">
+        <span>© <span id="year">2027</span> Muhammad Hammad · Built for HammadKhan2007.github.io</span>
+        <span>Crafted with WebGL, GSAP &amp; Neural Math</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== PROJECT CASE-STUDY MODAL ===================== -->
+  <div class="modal-backdrop" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <button class="modal-close magnetic" id="modal-close" type="button" aria-label="Close modal" data-cursor="CLOSE">✕</button>
+      <div class="modal-visual">
+        <canvas id="modal-canvas" width="760" height="280"></canvas>
+        <div class="modal-badge mono" id="modal-badge">FLAGSHIP</div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-head">
+          <div>
+            <span class="mono modal-cat" id="modal-cat">LLMs &amp; GenAI · 2026</span>
+            <h3 id="modal-title">Project Title</h3>
+          </div>
+          <div class="modal-actions">
+            <a href="#" id="modal-github" target="_blank" rel="noopener" class="btn btn-glass btn-sm">
+              <span class="btn-content">GitHub ↗</span>
+            </a>
+            <a href="#lab" id="modal-demo" class="btn btn-primary btn-sm">
+              <span class="btn-bg"></span>
+              <span class="btn-content">Try AI Lab</span>
+            </a>
+          </div>
+        </div>
+
+        <p class="modal-desc" id="modal-desc"></p>
+
+        <div class="modal-metrics" id="modal-metrics"></div>
+
+        <div class="modal-section">
+          <h4 class="mono">// KEY ENGINEERING HIGHLIGHTS</h4>
+          <ul class="modal-highlights" id="modal-highlights"></ul>
+        </div>
+
+        <div class="modal-section">
+          <h4 class="mono">// TECH STACK</h4>
+          <div class="modal-stack" id="modal-stack"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST NOTIFICATION ===================== -->
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ===================== LIBRARIES (CDN WITH SAFE FALLBACKS) ===================== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+
+  <!-- ===================== APP SCRIPTS ===================== -->
+  <script src="config.js" defer></script>
+  <script src="js/audio.js" defer></script>
+  <script src="js/scene3d.js" defer></script>
+  <script src="js/visuals.js" defer></script>
+  <script src="js/lab.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
